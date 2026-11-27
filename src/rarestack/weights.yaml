@@ -1,0 +1,55 @@
+# Scoring weights. Every component of a row's score is one of these weights times a 0..1 factor,
+# so the score is always the sum of the components shown next to it. The launch component is
+# further scaled by fleet rarity, so a launch pattern on most hosts is noise.
+
+rarity:
+  fleet: 2.0        # 1 - ln(hosts) / ln(fleet size): 1 for a single host, 0 for every host
+  peer: 1.0         # rarity inside the host's department, see peer_floor
+peer_floor: 0.03    # a key on at least this share of a department is not rare there
+hash_majority: 0.8  # the majority hash must cover this share of a key's hosts to split the rest
+
+signer:
+  unsigned: 1.5
+  unknown: 0.7      # signed, but by a publisher that is not in trusted_signers
+trusted_signers:
+  - Microsoft Corporation
+  - Microsoft Windows
+  - Google LLC
+  - Slack Technologies
+  - Zoom Video Communications
+  - Adobe Inc.
+  - Docker Inc
+  - Contoso Ltd
+  - Fabrikam Inc
+  - Litware Inc
+  - Northwind Traders
+  - Wintech Utilities LLC
+  - Intel Corporation
+  - Realtek Semiconductor
+  - Dell Technologies
+
+location_risk:
+  default: 0.2
+  classes:
+    wmi: 1.5
+    winlogon: 1.5
+    run_key: 1.0
+    scheduled_task: 0.8
+    service: 0.5
+    driver: 0.3
+  # Matched in order against "<category>|<entry location>", case-insensitively.
+  patterns:
+    - { class: wmi, match: 'wmi' }
+    - { class: winlogon, match: 'winlogon|image file execution|appinit|session manager' }
+    - { class: run_key, match: '\\run(once|onceex)?$|\\run\\' }
+    - { class: scheduled_task, match: 'task scheduler|scheduled task' }
+    - { class: driver, match: '^drivers\|' }
+    - { class: service, match: '^services\|' }
+
+launch_features:
+  encoded_powershell: 2.0
+  mshta: 2.0
+  rundll32_url: 2.0
+  script_host: 1.0
+
+hash_disagreement: 3.0

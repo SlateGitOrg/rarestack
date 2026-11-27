@@ -1,0 +1,10 @@
+/.tmp/
+/.venv/
+/dist/
+/build/
+/data/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+__pycache__/
+*.egg-info/
